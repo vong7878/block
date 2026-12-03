@@ -1,15 +1,21 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://vong7878.github.io/block/</loc>
-    <lastmod>2026-11-18</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="lo" href="https://vong7878.github.io/block/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://vong7878.github.io/block/" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://vong7878.github.io/block/" />
+    <xhtml:link rel="alternate" hreflang="vi" href="https://vong7878.github.io/block/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vong7878.github.io/block/" />
   </url>
   <url>
-    <loc>https://vong7878.github.io/block/From%20Home%20to%20Da%20Nang.html</loc>
-    <lastmod>2026-11-18</lastmod>
-    <changefreq>monthly</changefreq>
+    <loc>https://vong7878.github.io/block/From%20Home%20to%20Da%20%20Nang.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
 </urlset>
