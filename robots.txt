@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://vong7878.github.io/block/sitemap.xml
+Sitemap: https://vong7878.github.io/blog/sitemap.xml
