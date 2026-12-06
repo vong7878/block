@@ -600,6 +600,32 @@
               ໜ້າຕໍ່ໄປ →
             </button>
           </div>
+          <!-- Share & Copy Link Bar -->
+<div id="share-bar" class="my-6 flex flex-wrap items-center justify-center gap-2.5">
+  <button
+    type="button"
+    id="btn-share-facebook"
+    class="inline-flex items-center gap-2 rounded-xl bg-blue-600 hover:bg-blue-700 px-4 py-2.5 text-xs sm:text-sm font-semibold text-white shadow-sm active:scale-95 transition"
+  >
+    <span>ແຊໄປ Facebook</span>
+  </button>
+
+  <button
+    type="button"
+    id="btn-share-linkedin"
+    class="inline-flex items-center gap-2 rounded-xl bg-sky-700 hover:bg-sky-800 px-4 py-2.5 text-xs sm:text-sm font-semibold text-white shadow-sm active:scale-95 transition"
+  >
+    <span>ແຊໄປ LinkedIn</span>
+  </button>
+
+  <button
+    type="button"
+    id="btn-copy-page-link"
+    class="inline-flex items-center gap-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 px-4 py-2.5 text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-100 shadow-sm active:scale-95 transition"
+  >
+    <span id="copy-link-label">ກ໋ອບປີ້ລິ້ງເວັບ</span>
+  </button>
+</div>
         </section>
 
         <!-- Footer -->
@@ -2012,5 +2038,78 @@
       init();
     })();
   </script>
+  <script>
+  (function () {
+    'use strict';
+
+    const fbBtn = document.getElementById('btn-share-facebook');
+    const liBtn = document.getElementById('btn-share-linkedin');
+    const copyBtn = document.getElementById('btn-copy-page-link');
+    const copyLabel = document.getElementById('copy-link-label');
+
+    function getShareUrl() {
+      const canonical = document.querySelector('link[rel="canonical"]');
+      if (canonical && canonical.href) return canonical.href;
+      return window.location.href;
+    }
+
+    function notifyShare(msg) {
+      if (typeof showToast === 'function') {
+        showToast(msg);
+      } else if (copyLabel) {
+        const oldText = copyLabel.textContent;
+        copyLabel.textContent = msg;
+        setTimeout(() => {
+          copyLabel.textContent = oldText;
+        }, 2500);
+      }
+    }
+
+    if (fbBtn) {
+      fbBtn.addEventListener('click', () => {
+        const url = encodeURIComponent(getShareUrl());
+        window.open(`https://www.facebook.com/sharer/sharer.php?u=${url}`, '_blank', 'noopener,noreferrer');
+      });
+    }
+
+    if (liBtn) {
+      liBtn.addEventListener('click', () => {
+        const url = encodeURIComponent(getShareUrl());
+        window.open(`https://www.linkedin.com/sharing/share-offsite/?url=${url}`, '_blank', 'noopener,noreferrer');
+      });
+    }
+
+    if (copyBtn) {
+      copyBtn.addEventListener('click', () => {
+        const targetUrl = getShareUrl();
+        let ok = false;
+
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = targetUrl;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.left = '-9999px';
+          document.body.appendChild(ta);
+          ta.select();
+          ok = document.execCommand('copy');
+          document.body.removeChild(ta);
+        } catch (_) {
+          ok = false;
+        }
+
+        if (ok) {
+          notifyShare('ກ໋ອບປີ້ລິ້ງແລ້ວ!');
+        } else if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(targetUrl)
+            .then(() => notifyShare('ກ໋ອບປີ້ລິ້ງແລ້ວ!'))
+            .catch(() => notifyShare(targetUrl));
+        } else {
+          notifyShare(targetUrl);
+        }
+      });
+    }
+  })();
+</script>
 </body>
 </html>
